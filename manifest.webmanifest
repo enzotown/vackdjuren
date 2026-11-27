@@ -1,0 +1,14 @@
+{
+  "name": "Väck djuren — lyssna och hitta rätt djur",
+  "short_name": "Väck djuren",
+  "description": "Lyssna på lätet i nattskogen och väck djuret som låter. Lek för barn 4–7 år.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#1d2749",
+  "theme_color": "#1d2749",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

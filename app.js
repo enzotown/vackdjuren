@@ -169,7 +169,7 @@ function layout() {
   L.gy = Math.round(H * (porträtt ? 0.665 : 0.715));
 
   const bubW = Math.min(W * 0.62, 560);
-  L.bubble = { x: W * 0.5 - bubW / 2, y: H * 0.025, w: bubW, h: clamp(H * 0.085, 62, 96) };
+  L.bubble = { x: Math.max(84, W * 0.5 - bubW / 2), y: H * 0.025, w: bubW, h: clamp(H * 0.085, 62, 96) };
 
   L.starsY = L.bubble.y + L.bubble.h + 26 * U;
   L.starsX0 = W - 16 * U;

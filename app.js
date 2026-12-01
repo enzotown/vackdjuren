@@ -510,7 +510,7 @@ function drawBubbla(t) {
   drawHörIkon(ix, 0, iconR, '#2f3a4b');
 
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  text('Lyssna!', ix + iconR * 1.5, -b.h * 0.10, b.h * 0.32, COL.ink);
+  text('Lyssna!', ix + iconR * 1.5, -b.h * 0.10, b.h * 0.32, COL.ink, 'left');
   text('tryck för att höra igen', ix + iconR * 1.5, b.h * 0.22, b.h * 0.19, COL.dim, 'left', 'bold');
   ctx.restore();
 }

@@ -474,7 +474,7 @@ function drawHörIkon(x, y, r, col) {
   ctx.lineTo(x - r * 0.55, y + r * 0.28);
   ctx.closePath(); ctx.fill();
   ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, r * 0.13); ctx.lineCap = 'round';
-  const k = 1 + 0.25 * Math.sin(G.pulse * 5);
+  const k = 1 + 0.18 * Math.sin(G.pulse * 5);
   [0.36, 0.62].forEach((rr2, i) => {
     ctx.beginPath();
     ctx.arc(x + r * 0.05, y, r * rr2 * (i ? k : 1), -0.7, 0.7);
@@ -510,8 +510,8 @@ function drawBubbla(t) {
   drawHörIkon(ix, 0, iconR, '#2f3a4b');
 
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-  text('Lyssna!', ix + iconR * 1.5, -b.h * 0.10, b.h * 0.32, COL.ink, 'left');
-  text('tryck för att höra igen', ix + iconR * 1.5, b.h * 0.22, b.h * 0.19, COL.dim, 'left', 'bold');
+  text('Lyssna!', ix + iconR * 1.8, -b.h * 0.10, b.h * 0.32, COL.ink, 'left');
+  text('tryck för att höra igen', ix + iconR * 1.8, b.h * 0.22, b.h * 0.19, COL.dim, 'left', 'bold');
   ctx.restore();
 }
 

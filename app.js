@@ -716,7 +716,7 @@ function drawIntro(t) {
 
   const pb = drawVidare(L.playX, L.playY, L.playR, t, 'play', '#6cc3ae');
   G.hits.push({ kind: 'play', x: pb.x, y: pb.y, w: pb.w, h: pb.h });
-  text('tryck för att lyssna', L.playX, L.playY + L.playR * 1.55, clamp(W * 0.026, 12, 17), '#b9c6e2');
+  text('tryck för att lyssna', L.playX, L.playY + L.playR * 1.55, clamp(W * 0.026, 12, 17), '#4d5d80');   /* mörk nog att läsa på snön */
 }
 
 function drawSpel(t) {

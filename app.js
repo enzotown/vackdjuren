@@ -495,6 +495,11 @@ function drawHörIkon(x, y, r, col) {
   });
 }
 
+/* hem-knappens tryckyta: minst 44 px även när knappen ritas liten på en telefon */
+function hemYta() {
+  const r = Math.max(L.home.r, 22);
+  return { kind: 'hem', x: L.home.x - r, y: L.home.y - r, w: r * 2, h: r * 2 };
+}
 function drawHome(x, y, r) {
   ctx.globalAlpha = 0.9;
   ci(x, y, r, 'rgba(20,30,58,.5)');
@@ -646,6 +651,7 @@ function startFri() {
 }
 
 function goIntro() {
+  if (window.__rostStopp) window.__rostStopp();
   G.token++;
   G.screen = 'intro';
   G.confetti = []; G.sparks = [];
@@ -734,7 +740,7 @@ function drawSpel(t) {
   G.hits.push({ kind: 'hör', x: L.bubble.x, y: L.bubble.y, w: L.bubble.w, h: L.bubble.h });
   drawStjärnRad(G.stars, t);
   drawHome(L.home.x, L.home.y, L.home.r);
-  G.hits.push({ kind: 'hem', x: L.home.x - L.home.r, y: L.home.y - L.home.r, w: L.home.r * 2, h: L.home.r * 2 });
+  G.hits.push(hemYta());
 }
 
 function drawKlar(t) {
@@ -752,7 +758,7 @@ function drawKlar(t) {
   text('igen', L.againX, L.againY + L.againR * 1.5, clamp(W * 0.024, 12, 16), '#b9c6e2');
   text('lek fritt', L.friX, L.friY + L.friR * 1.5, clamp(W * 0.024, 12, 16), '#b9c6e2');
   drawHome(L.home.x, L.home.y, L.home.r);
-  G.hits.push({ kind: 'hem', x: L.home.x - L.home.r, y: L.home.y - L.home.r, w: L.home.r * 2, h: L.home.r * 2 });
+  G.hits.push(hemYta());
 }
 
 function drawFri(t) {
@@ -766,7 +772,7 @@ function drawFri(t) {
   });
   fitText('Lek fritt — tryck på ett djur', W * 0.5, L.bubble.y + L.bubble.h * 0.5, clamp(W * 0.032, 14, 22), W * 0.8, '#dfe8ff');
   drawHome(L.home.x, L.home.y, L.home.r);
-  G.hits.push({ kind: 'hem', x: L.home.x - L.home.r, y: L.home.y - L.home.r, w: L.home.r * 2, h: L.home.r * 2 });
+  G.hits.push(hemYta());
 }
 
 function draw(t) {

@@ -126,9 +126,22 @@ const sfx = {
   plopp: () => tone(560, 0.09, 'sine', 0.04, 0, 760)
 };
 
-/* lätena: WebAudio-motiv med tydligt olika tonhöjd och rytm */
+/* lätena: riktiga djurläten (ljud/djur-<djur>.mp3, gjorda med ElevenLabs ljudeffekter) –
+   pipen nedan spelas bara om filen inte går att spela */
+let djurLjud = null;
 function läte(kind) {
   G.speakPulse = 1;
+  try {
+    if (djurLjud) { djurLjud.pause(); djurLjud = null; }
+    const a = new Audio('ljud/djur-' + kind + '.mp3');
+    djurLjud = a;
+    const p = a.play();
+    if (p && p.catch) p.catch(() => pip(kind));
+    return;
+  } catch (e) { /* inget ljudelement – pip i stället */ }
+  pip(kind);
+}
+function pip(kind) {
   if (kind === 'ko') {
     tone(148, 0.5, 'sawtooth', 0.055, 0, 104);
     tone(150, 0.44, 'sine', 0.03, 0.06, 108);

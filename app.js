@@ -4,6 +4,9 @@
    Ingen timer, inga minuspoäng, ingen förlust. */
 'use strict';
 
+// Skolappar's snippet (kotten.js from skolappar.org) counts rounds for class mode; nothing else is sent
+const report = (name, value) => window.skolappar?.event(name, value);
+
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const live = document.getElementById('sr');
@@ -41,7 +44,7 @@ const G = {
   screen: 'intro',           // intro | spel | klar | fri
   t: 0, last: 0,
   runda: 0, svar: 'ko', djur: [], löSt: false, fel: 0, hint: false,
-  stars: 0, token: 0, klarT: 0,
+  stars: 0, token: 0, klarT: 0, förstaFörsök: 0,
   hits: [], sparks: [], confetti: [],
   pulse: 0, speakPulse: 0, mening: '',
   errs: []
@@ -570,8 +573,9 @@ function konfetti() {
 /* ---------------- spel ----------------- */
 function startSpel() {
   audio();
-  G.screen = 'spel'; G.stars = 0; G.runda = 0; G.klarT = 0;
+  G.screen = 'spel'; G.stars = 0; G.runda = 0; G.klarT = 0; G.förstaFörsök = 0;
   G.sparks = []; G.confetti = [];
+  report('round_start');   // a round = the six animals of one game
   startRunda(0);
 }
 
@@ -604,6 +608,7 @@ function rätt(i) {
   G.löSt = true;
   a.target = 1;
   G.stars++;
+  if (G.fel === 0) G.förstaFörsök++;
   sfx.star();
   gnistor(L.slots[i].x, L.gy - L.s * 0.5, 22);
   say('Ja! Det var ' + DJUR[a.kind].namn + '.', true);
@@ -621,6 +626,7 @@ function fel(i) {
   const a = G.djur[i];
   a.wrongT = 0.7;
   G.fel++;
+  report('hint');   // a wrong animal: the child listens and tries again
   sfx.wrong();
   say(G.fel === 1 ? 'Nej. Lyssna igen!' : 'Nej. Titta, det lyser!', true);
   const tok = G.token;
@@ -636,6 +642,7 @@ function fel(i) {
 
 function slut() {
   G.screen = 'klar'; G.klarT = 0;
+  report('round_done', Math.round(100 * G.förstaFörsök / TOTAL));
   G.djur.forEach(a => { a.target = 1; });
   sfx.win();
   konfetti();
